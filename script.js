@@ -9,6 +9,16 @@ const CONFIG = {
   instagram: "",
 };
 
+// Shown while CONFIG is empty, so the concept looks complete. Zero-filled numbers and a reserved
+// .example address: none of them can reach a real person, and none is ever linked.
+const SAMPLE = {
+  whatsapp: "+94 77 000 0000",
+  email: "dive@halocline.example",
+  phone: "+94 91 000 0000",
+  address: "Unawatuna, Galle",
+  instagram: "@halocline.sample",
+};
+
 const DEPTHS = [0, 5, 12, 18, 30];           // metres for chapters 0 to 4
 const MAX_DEPTH = 30;
 
@@ -358,19 +368,36 @@ function initStory(water) {
 function hasContacts() { return Object.values(CONFIG).some((v) => v !== ""); }
 
 function renderContacts() {
+  const real = hasContacts();
+  const src = real ? CONFIG : SAMPLE;
   const dl = document.getElementById("foot-contacts");
-  const rows = [["WhatsApp", CONFIG.whatsapp], ["Email", CONFIG.email], ["Phone", CONFIG.phone], ["Address", CONFIG.address], ["Instagram", CONFIG.instagram]];
+  const rows = [["WhatsApp", src.whatsapp], ["Email", src.email], ["Phone", src.phone], ["Where", src.address], ["Instagram", src.instagram]];
   dl.innerHTML = "";
   rows.forEach(([k, v]) => {
+    if (!v) return;
     const dt = document.createElement("dt");
     dt.textContent = k;
     const dd = document.createElement("dd");
-    dd.textContent = v || "To be added";
+    dd.textContent = v;
+    dd.setAttribute("translate", "no");
     dl.append(dt, dd);
   });
-  if (!hasContacts()) {
+  if (real) {
+    dl.removeAttribute("data-sample");
+    const card = document.getElementById("contact-card");
+    card.removeAttribute("data-sample");
+    card.querySelector(".contact-badge").remove();
+    card.querySelectorAll(".contact-list li").forEach((li, i) => {
+      const v = [src.whatsapp, src.email, src.phone, src.address, src.instagram][i];
+      if (v) li.querySelector(".c-v").textContent = v; else li.remove();
+    });
+  } else {
+    const foot = document.createElement("p");
+    foot.className = "foot-sample";
+    foot.textContent = "Sample contact details for this concept.";
+    dl.after(foot);
     document.getElementById("contact-state").textContent =
-      "Contact details are still to be added for this concept, so your message opens without a recipient.";
+      "The contact details here are samples, so your message opens without a recipient and you choose who gets it.";
   }
 }
 

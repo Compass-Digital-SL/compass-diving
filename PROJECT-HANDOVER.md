@@ -4,12 +4,13 @@ Concept landing page built 2026-12-13 for the Compass Digital showcase. Pushed t
 
 ## Replace before a real launch
 
-- Contacts: every value in `CONFIG` at the top of `script.js` is empty (`whatsapp`, `email`, `phone`, `address`, `instagram`). Until filled, the footer shows "To be added" and the form opens WhatsApp or email without a recipient.
+- Contacts: every value in `CONFIG` at the top of `script.js` is empty (`whatsapp`, `email`, `phone`, `address`, `instagram`). Until filled, the contact card and footer show the `SAMPLE` values (zero-filled numbers, a reserved `.example` address, marked "Sample contact details") and the form opens WhatsApp or email without a recipient. Filling `CONFIG` replaces the samples and removes the badge.
+- Diver feedback: the four quotes in `index.html` (section `#voices`, marked `data-sample`) are fictional and labelled so. Replace them with real guests' words, with their permission, or remove the section.
 - Dive list: the four dives, depths and times in `index.html` (section `#dives`, marked `data-sample`) and the matching options in the plan form are illustrative.
 - Chapter copy (`index.html`, section `#descent`) describes a generic dive day; check it against how the real centre works, including who each dive is for.
 - Photography: the page has no photographs, because stock photo sites were not reachable from the build environment. A real launch should add the centre's own boat, guides and dive sites (never stock divers posed as staff).
-- Logo: the header wordmark and `assets/favicon.svg` are placeholders.
-- Do not add certification agency names, safety ratings, licences or reviews unless the real business can show them.
+- Logo: the halocline mark (a wave line over a glowing bubble) in the header, footer and `assets/favicon.svg` is a concept logo.
+- Do not add certification agency names, safety ratings, licences, ratings or real reviews unless the real business can show them.
 
 ## Structure
 

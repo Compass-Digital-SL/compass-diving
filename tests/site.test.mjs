@@ -57,9 +57,13 @@ test("no placeholder text or invented contacts", () => {
   const text = html.replace(/<svg[\s\S]*?<\/svg>/g, "");
   for (const [name, src] of [["index.html", text], ["script.js", js]]) {
     assert.doesNotMatch(src, /\bTODO\b|lorem ipsum|\[X\]/i, name);
-    assert.doesNotMatch(src, /\+?\d[\d\s-]{8,}\d/, `${name} has phone-like digits`);
+    // Only zero-filled sample numbers may appear, so no real person can be reached.
+    const phones = src.match(/\+?\d[\d\s-]{8,}\d/g) || [];
+    for (const ph of phones) assert.match(ph, /^\+94 \d\d 000 0000$/, `${name} has a real-looking number: ${ph}`);
+    // Only the reserved .example domain may appear in an address.
     const emails = src.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) || [];
-    assert.deepEqual(emails, [], `${name} has an email address`);
+    for (const e of emails) assert.match(e, /\.example$/, `${name} has a real-looking email: ${e}`);
+    assert.doesNotMatch(src, /href="(tel|mailto):[^"?]/i, `${name} links a contact`);
   }
   assert.doesNotMatch(html, /review|testimonial|★|rating|certif|licen[cs]ed|award/i);
 });
@@ -86,4 +90,6 @@ test("sample data is labelled and the page says it is a concept", () => {
   assert.match(html, /data-sample/);
   assert.match(html, /sample data/i);
   assert.match(html, /fictional dive centre/i);
+  assert.match(html, /Sample feedback written for this concept/);
+  assert.match(html, /class="contact-card"[^>]*data-sample/);
 });
