@@ -397,12 +397,17 @@ function initForm() {
     e.preventDefault();
     const via = (e.submitter && e.submitter.dataset.send) || "whatsapp";
     let first = null;
+    let missing = 0;
     fields.forEach(({ el, err }) => {
       const bad = !el.value.trim();
       err.hidden = !bad;
-      if (bad) { el.setAttribute("aria-invalid", "true"); el.setAttribute("aria-describedby", err.id); first = first || el; }
+      if (bad) { el.setAttribute("aria-invalid", "true"); el.setAttribute("aria-describedby", err.id); first = first || el; missing++; }
     });
-    if (first) { first.focus(); status.textContent = "Two details are missing, marked above."; return; }
+    if (first) {
+      first.focus();
+      status.textContent = missing > 1 ? "Two details are missing, marked above." : "One detail is missing, marked above.";
+      return;
+    }
 
     const fd = new FormData(form);
     const people = Math.max(1, Math.min(12, parseInt(fd.get("people"), 10) || 1));

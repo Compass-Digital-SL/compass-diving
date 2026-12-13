@@ -71,10 +71,9 @@ a { color: inherit; }
   position: fixed; inset: 0 0 auto 0; z-index: 20;
   padding-top: env(safe-area-inset-top);
   background: linear-gradient(to bottom, rgba(3, 8, 12, 0.55), rgba(3, 8, 12, 0));
-  transition: background-color var(--t-mid) var(--ease), border-color var(--t-mid) var(--ease);
-  border-bottom: 1px solid transparent;
+  transition: background-color var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease);
 }
-.site-head.is-solid { background: var(--sea-2); border-bottom-color: var(--hair); }
+.site-head.is-solid { background: var(--sea-2); box-shadow: 0 1px 0 var(--hair); }
 .head-row { height: var(--head-h); display: flex; align-items: center; justify-content: space-between; gap: var(--s5); }
 .mark {
   font-family: var(--display); font-weight: 600; letter-spacing: 0.08em; font-size: 0.95rem;
