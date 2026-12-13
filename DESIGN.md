@@ -1,5 +1,5 @@
 ---
-brand: HALOCLINE (proposed name, fictional concept)
+brand: HALOCLINE (fictional concept)
 mode: persuade
 colors:
   sea-0: "#0B3550"     # ground at the surface band
