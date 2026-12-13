@@ -401,6 +401,42 @@ function renderContacts() {
   }
 }
 
+/* ---------- Photo tiles: pointer tilt and scroll parallax ---------- */
+function initTiles() {
+  const tiles = document.querySelectorAll("[data-tilt]");
+  if (!tiles.length || reduceMotion) return;
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    tiles.forEach((t) => {
+      t.addEventListener("pointermove", (e) => {
+        const r = t.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        t.style.setProperty("--ry", (x * 10).toFixed(2) + "deg");
+        t.style.setProperty("--rx", (-y * 8).toFixed(2) + "deg");
+        t.style.setProperty("--gx", ((x + 0.5) * 100).toFixed(1) + "%");
+        t.style.setProperty("--gy", ((y + 0.5) * 100).toFixed(1) + "%");
+        t.style.setProperty("--glare", "1");
+      });
+      t.addEventListener("pointerleave", () => {
+        ["--rx", "--ry"].forEach((k) => t.style.setProperty(k, "0deg"));
+        t.style.setProperty("--glare", "0");
+      });
+    });
+  }
+  const update = () => {
+    const vh = innerHeight;
+    tiles.forEach((t) => {
+      const r = t.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      const p = (r.top + r.height / 2) / (vh + r.height) - 0.5;   // about -0.5 to 0.5
+      t.style.setProperty("--py", (p * 12).toFixed(2) + "%");
+    });
+  };
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  update();
+}
+
 function initForm() {
   const form = document.getElementById("plan-form");
   const date = document.getElementById("f-date");
@@ -486,6 +522,7 @@ function init() {
   renderContacts();
   initHeader();
   initForm();
+  try { initTiles(); } catch (e) { /* photos still show without motion */ }
 
   const canvas = document.getElementById("water");
   const water = createWater(canvas);
