@@ -280,7 +280,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 
 /* ---------- Divers: sample feedback ---------- */
 .voices { padding: var(--s9) 0; background: linear-gradient(180deg, var(--sea-2) 0%, var(--raised) 100%); }
-.voices h2 { max-width: 18ch; }
+.voices h2 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.05; letter-spacing: -0.025em; max-width: 18ch; }
 .sample-note { color: var(--text-3); margin-top: var(--s4); font-size: 0.95rem; }
 .voices-grid { list-style: none; margin: var(--s7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s5); }
 .voice { position: relative; display: flex; flex-direction: column; gap: var(--s4); padding: var(--s6) var(--s5) var(--s5); border: 1px solid var(--hair); border-radius: 14px; background: rgba(11, 53, 80, 0.28); transition: transform .4s cubic-bezier(.2,.7,.2,1), border-color .4s; }
@@ -314,8 +314,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 .log-row:hover .log-photo img { transform: scale(1.08); filter: saturate(1.05); }
 .log-row-deep .log-photo { box-shadow: 0 0 0 1px rgba(92, 242, 201, .25); }
 
-.water { padding: var(--s9) 0; background: var(--sea-2); }
-.water h2 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.05; letter-spacing: -0.025em; }
+.sealife { padding: var(--s9) 0; background: var(--sea-2); }
+.sealife h2 { font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.05; letter-spacing: -0.025em; }
 .tiles { margin-top: var(--s7); display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: auto auto; gap: var(--s5); perspective: 1200px; }
 .tile { margin: 0; border-radius: 16px; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s cubic-bezier(.2,.7,.2,1); will-change: transform; }
 .tile-wide { grid-row: span 2; }
