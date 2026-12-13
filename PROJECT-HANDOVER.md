@@ -4,7 +4,7 @@ Concept landing page built 2026-12-13 for the Compass Digital showcase. Pushed t
 
 ## Replace before a real launch
 
-- Contacts: every value in `CONFIG` at the top of `script.js` is empty (`whatsapp`, `email`, `phone`, `address`, `instagram`). Until filled, the contact card and footer show the `SAMPLE` values (zero-filled numbers, a reserved `.example` address, marked "Sample contact details") and the form opens WhatsApp or email without a recipient. Filling `CONFIG` replaces the samples and removes the badge.
+- Contacts: `CONFIG` at the top of `script.js` holds Compass Digital's own WhatsApp, email, phone and city (from compass-digital-site, as Harsha asked for every landing page), so the form opens WhatsApp or email to Compass Digital. For a real dive centre, replace them with the centre's own details. Social links are left out because the studio's own are still placeholders.
 - Diver feedback: the four quotes in `index.html` (section `#voices`, marked `data-sample`) are fictional and labelled so. Replace them with real guests' words, with their permission, or remove the section.
 - Dive list: the four dives, depths and times in `index.html` (section `#dives`, marked `data-sample`) and the matching options in the plan form are illustrative.
 - Chapter copy (`index.html`, section `#descent`) describes a generic dive day; check it against how the real centre works, including who each dive is for.

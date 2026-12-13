@@ -57,23 +57,24 @@ test("no placeholder text or invented contacts", () => {
   const text = html.replace(/<svg[\s\S]*?<\/svg>/g, "");
   for (const [name, src] of [["index.html", text], ["script.js", js]]) {
     assert.doesNotMatch(src, /\bTODO\b|lorem ipsum|\[X\]/i, name);
-    // Only zero-filled sample numbers may appear, so no real person can be reached.
+    // The only number and email allowed are Compass Digital's own (landing-registry.md).
     const phones = src.match(/\+?\d[\d\s-]{8,}\d/g) || [];
-    for (const ph of phones) assert.match(ph, /^\+94 \d\d 000 0000$/, `${name} has a real-looking number: ${ph}`);
-    // Only the reserved .example domain may appear in an address.
+    for (const ph of phones) assert.match(ph, /^(\+94 76 365 1998|94763651998)$/, `${name} has an unknown number: ${ph}`);
     const emails = src.match(/[\w.+-]+@[\w-]+\.[\w.]+/g) || [];
-    for (const e of emails) assert.match(e, /\.example$/, `${name} has a real-looking email: ${e}`);
+    for (const e of emails) assert.equal(e, "info@compassdigital.space", `${name} has an unknown email: ${e}`);
     assert.doesNotMatch(src, /href="(tel|mailto):[^"?]/i, `${name} links a contact`);
   }
   assert.doesNotMatch(html, /review|testimonial|★|rating|certif|licen[cs]ed|award/i);
 });
 
-test("CONFIG contact values are all empty strings", () => {
+test("CONFIG holds Compass Digital's contact details", () => {
   const block = js.match(/const CONFIG = \{([\s\S]*?)\};/);
   assert.ok(block, "CONFIG block present");
-  const values = [...block[1].matchAll(/(\w+):\s*("[^"]*")/g)];
-  assert.equal(values.length, 5);
-  for (const [, key, val] of values) assert.equal(val, '""', `${key} should be empty`);
+  assert.match(block[1], /whatsapp: "94763651998"/);
+  assert.match(block[1], /email: "info@compassdigital\.space"/);
+  assert.match(block[1], /phone: "\+94 76 365 1998"/);
+  assert.match(block[1], /address: "Colombo, Sri Lanka"/);
+  assert.doesNotMatch(block[1], /instagram|facebook|linkedin/i, "social links are still placeholders upstream");
 });
 
 test("JSON-LD parses and says it is a concept", () => {
@@ -91,5 +92,5 @@ test("sample data is labelled and the page says it is a concept", () => {
   assert.match(html, /sample data/i);
   assert.match(html, /fictional dive centre/i);
   assert.match(html, /Sample feedback written for this concept/);
-  assert.match(html, /class="contact-card"[^>]*data-sample/);
+  assert.match(html, /your message goes to Compass Digital/);
 });

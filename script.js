@@ -1,22 +1,15 @@
 /* HALOCLINE, a Compass Digital concept. No build step; GSAP and ScrollTrigger load before this file. */
 
 // Contacts for a real launch. Every value stays empty until the owner supplies it.
+// Compass Digital's own contact details (Harsha said to use Compass Digital details on every
+// landing page). Source: Compass-Digital-SL/compass-digital-site, mu-plugins/compass-contact.php.
+// HALOCLINE is a concept, so messages from this page reach the studio that made it.
 const CONFIG = {
-  whatsapp: "",
-  email: "",
-  phone: "",
-  address: "",
-  instagram: "",
-};
-
-// Shown while CONFIG is empty, so the concept looks complete. Zero-filled numbers and a reserved
-// .example address: none of them can reach a real person, and none is ever linked.
-const SAMPLE = {
-  whatsapp: "+94 77 000 0000",
-  email: "dive@halocline.example",
-  phone: "+94 91 000 0000",
-  address: "Unawatuna, Galle",
-  instagram: "@halocline.sample",
+  whatsapp: "94763651998",
+  whatsappLabel: "+94 76 365 1998",
+  email: "info@compassdigital.space",
+  phone: "+94 76 365 1998",
+  address: "Colombo, Sri Lanka",
 };
 
 const DEPTHS = [0, 5, 12, 18, 30];           // metres for chapters 0 to 4
@@ -365,13 +358,9 @@ function initStory(water) {
 
 /* ---------------- Contacts and the plan form ---------------- */
 
-function hasContacts() { return Object.values(CONFIG).some((v) => v !== ""); }
-
 function renderContacts() {
-  const real = hasContacts();
-  const src = real ? CONFIG : SAMPLE;
   const dl = document.getElementById("foot-contacts");
-  const rows = [["WhatsApp", src.whatsapp], ["Email", src.email], ["Phone", src.phone], ["Where", src.address], ["Instagram", src.instagram]];
+  const rows = [["WhatsApp", CONFIG.whatsappLabel], ["Email", CONFIG.email], ["Phone", CONFIG.phone], ["Where", CONFIG.address]];
   dl.innerHTML = "";
   rows.forEach(([k, v]) => {
     if (!v) return;
@@ -382,23 +371,6 @@ function renderContacts() {
     dd.setAttribute("translate", "no");
     dl.append(dt, dd);
   });
-  if (real) {
-    dl.removeAttribute("data-sample");
-    const card = document.getElementById("contact-card");
-    card.removeAttribute("data-sample");
-    card.querySelector(".contact-badge").remove();
-    card.querySelectorAll(".contact-list li").forEach((li, i) => {
-      const v = [src.whatsapp, src.email, src.phone, src.address, src.instagram][i];
-      if (v) li.querySelector(".c-v").textContent = v; else li.remove();
-    });
-  } else {
-    const foot = document.createElement("p");
-    foot.className = "foot-sample";
-    foot.textContent = "Sample contact details for this concept.";
-    dl.after(foot);
-    document.getElementById("contact-state").textContent =
-      "The contact details here are samples, so your message opens without a recipient and you choose who gets it.";
-  }
 }
 
 /* ---------- Photo tiles: pointer tilt and scroll parallax ---------- */
@@ -495,12 +467,12 @@ function initForm() {
     if (via === "email") {
       url = "mailto:" + encodeURIComponent(CONFIG.email) + "?subject=" + encodeURIComponent("Planning a dive") + "&body=" + encodeURIComponent(text);
       location.href = url;
-      status.textContent = "Your email app should open with this message. Add the recipient if it is empty, then send it yourself.";
+      status.textContent = "Your email app should open with this message to Compass Digital. Check it, then send it yourself.";
     } else {
       const num = CONFIG.whatsapp.replace(/\D/g, "");
       url = "https://wa.me/" + num + "?text=" + encodeURIComponent(text);
       window.open(url, "_blank", "noopener");
-      status.textContent = "WhatsApp should open with this message. Choose who to send it to, then send it yourself.";
+      status.textContent = "WhatsApp should open a chat with Compass Digital and this message. Check it, then send it yourself.";
     }
   });
 }
