@@ -287,13 +287,18 @@ function setGauge(d) {
 /* ---------------- The pinned descent ---------------- */
 
 function initStory(water) {
-  if (!window.gsap || !window.ScrollTrigger || !water) return false;
+  if (reduceMotion || !window.gsap || !window.ScrollTrigger) return false;
   gsap.registerPlugin(ScrollTrigger);
   root.classList.add("story-on");
 
   const chapters = gsap.utils.toArray(".ch");
   const state = { d: 0 };
-  const apply = () => { water.setDepth(state.d); setGauge(state.d); };
+  const deep = document.querySelector(".deep");
+  const apply = () => {
+    if (water) water.setDepth(state.d);
+    else deep.style.opacity = Math.pow(state.d, 0.8).toFixed(3);
+    setGauge(state.d);
+  };
 
   const mm = gsap.matchMedia();
   mm.add({ full: "(min-width: 768px)", lite: "(max-width: 767px)" }, (ctx) => {
@@ -452,7 +457,19 @@ function init() {
       water.setPaused(pause);
     });
   }
-  if (!initStory(water) && water) {
+  let story = false;
+  let storyError = "";
+  try {
+    story = initStory(water);
+  } catch (err) {
+    console.error("Descent story failed, showing stacked chapters", err);
+    root.classList.remove("story-on");
+    storyError = String(err && err.message);
+  }
+  if (new URLSearchParams(location.search).has("mode")) {
+    document.title += " [gl:" + Boolean(water) + " story:" + story + " reduce:" + reduceMotion + (storyError ? " err:" + storyError : "") + "]";
+  }
+  if (!story && water) {
     // GSAP failed to load: chapters stay stacked, and the water still darkens with scroll.
     const section = document.getElementById("descent");
     const onScroll = () => {
