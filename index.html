@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HALOCLINE diving, a Compass Digital concept site</title>
+  <meta name="description" content="HALOCLINE is a fictional scuba diving centre on the Sri Lankan coast, built as a Compass Digital portfolio concept: a guided descent from the boat to the wreck.">
+  <link rel="canonical" href="https://compass-diving.vercel.app/">
+  <meta name="theme-color" content="#0B3550">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://compass-diving.vercel.app/">
+  <meta property="og:title" content="HALOCLINE diving, a Compass Digital concept site">
+  <meta property="og:description" content="A fictional dive centre told as one descent, from the surface to a wreck at thirty metres. A Compass Digital portfolio concept.">
+  <meta property="og:image" content="https://compass-diving.vercel.app/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=1">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "HALOCLINE",
+        "url": "https://compass-diving.vercel.app/"
+      },
+      {
+        "@type": "Organization",
+        "name": "HALOCLINE",
+        "url": "https://compass-diving.vercel.app/",
+        "description": "HALOCLINE is a fictional scuba diving centre, a Compass Digital portfolio concept. It is not a real business."
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="mark" href="#surface" translate="no" aria-label="HALOCLINE, back to the surface">HALOCLINE</a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="#descent-title">The descent</a></li>
+          <li><a href="#dives-title">Dives</a></li>
+          <li><a class="nav-cta" href="#plan">Plan your dive</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- The pinned stage: one canvas, five chapters at five depths. Text is all here without JS. -->
+    <section id="descent" class="descent" aria-labelledby="descent-title">
+      <div class="stage" aria-hidden="true">
+        <canvas id="water" class="water"></canvas>
+        <div class="poster"></div>
+      </div>
+
+      <div class="gauge" aria-hidden="true">
+        <div class="gauge-scale">
+          <span style="--at:0">0</span><span style="--at:.1667">5</span><span style="--at:.4">12</span><span style="--at:.6">18</span><span style="--at:1">30</span>
+        </div>
+        <div class="gauge-needle"><span class="gauge-read"><b id="gauge-m">0</b> m</span></div>
+      </div>
+
+      <button class="water-toggle" id="water-toggle" type="button" aria-pressed="false" hidden>Pause water motion</button>
+
+      <div class="chapters wrap">
+        <article id="surface" class="ch ch-0" data-depth="0" aria-labelledby="h1">
+          <p class="depth-stamp" aria-hidden="true">0 m</p>
+          <h1 id="h1">Guided scuba dives off the Sri Lankan coast</h1>
+          <p class="lead"><span translate="no">HALOCLINE</span> takes you from the boat deck to the reef and the wreck below, one slow metre at a time.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#plan">Plan your dive</a>
+            <a class="btn-quiet" href="#ch1">Start the descent
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            </a>
+          </div>
+          <h2 id="descent-title" class="sr-only">The descent, from the surface to thirty metres</h2>
+        </article>
+
+        <article id="ch1" class="ch ch-1" data-depth="5" aria-labelledby="ch1-title">
+          <p class="depth-stamp" aria-hidden="true">5 m</p>
+          <h3 id="ch1-title">Your first breaths under water</h3>
+          <p>On a first dive a guide stays at arm’s length while you settle into breathing from the regulator in bright, shallow water. You set the pace, and nobody goes deeper until you say so.</p>
+        </article>
+
+        <article id="ch2" class="ch ch-2" data-depth="12" aria-labelledby="ch2-title">
+          <p class="depth-stamp" aria-hidden="true">12 m</p>
+          <h3 id="ch2-title">The reef, still lit by the sun</h3>
+          <p>Coral heads, parrotfish and the odd turtle keep to this band, where sunlight still reaches. Colour starts to thin out here. Red goes first, then orange, until the reef is mostly blue.</p>
+        </article>
+
+        <article id="ch3" class="ch ch-3" data-depth="18" aria-labelledby="ch3-title">
+          <p class="depth-stamp" aria-hidden="true">18 m</p>
+          <h3 id="ch3-title">Learning to hang still</h3>
+          <p>Most of a good dive is doing very little. We spend unhurried time on buoyancy, so you can hover a hand’s width above the reef, breathe slowly and touch nothing.</p>
+        </article>
+
+        <article id="ch4" class="ch ch-4" data-depth="30" aria-labelledby="ch4-title">
+          <p class="depth-stamp" aria-hidden="true">30 m</p>
+          <h3 id="ch4-title">The wreck, in the blue dark</h3>
+          <p>Below the light, a sunken hull carries a reef of its own. These dives are for divers with experience, always with a guide and a route planned on deck before anyone gets wet.</p>
+          <a class="btn btn-glow" href="#dives">See the dives</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="dives" class="dives" aria-labelledby="dives-title">
+      <div class="wrap">
+        <h2 id="dives-title">Four dives, from the shallows to the wreck</h2>
+        <p class="sample-note" role="note">Concept catalogue: dive names, depths and times are illustrative sample data for a fictional centre.</p>
+        <ol class="log" data-sample>
+          <li class="log-row">
+            <span class="log-depth"><b>6</b> m</span>
+            <div class="log-body">
+              <h3>First breath</h3>
+              <p>A short shallow dive for people who have never breathed under water, with a guide beside you the whole time.</p>
+            </div>
+            <span class="log-time">About 2 hours on the boat</span>
+          </li>
+          <li class="log-row">
+            <span class="log-depth"><b>12</b> m</span>
+            <div class="log-body">
+              <h3>Reef morning</h3>
+              <p>An early dive along the reef while the water is still calm, for divers who have done this before.</p>
+            </div>
+            <span class="log-time">Half a day</span>
+          </li>
+          <li class="log-row">
+            <span class="log-depth"><b>18</b> m</span>
+            <div class="log-body">
+              <h3>Slow water</h3>
+              <p>Several sessions spent on breathing, trim and buoyancy, so later dives feel easy.</p>
+            </div>
+            <span class="log-time">Across three mornings</span>
+          </li>
+          <li class="log-row log-row-deep">
+            <span class="log-depth"><b>30</b> m</span>
+            <div class="log-body">
+              <h3>The wreck</h3>
+              <p>A guided route around a sunken hull for experienced divers, planned in detail on deck first.</p>
+            </div>
+            <span class="log-time">Half a day</span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="plan" class="plan" aria-labelledby="plan-title">
+      <div class="wrap plan-grid">
+        <div class="plan-copy">
+          <h2 id="plan-title">Plan your dive</h2>
+          <p>Tell us what you have in mind. This form writes a short message for you, and you send it yourself on WhatsApp or by email. Nothing is booked or sent from this page.</p>
+          <p class="contact-state" id="contact-state" aria-live="polite"></p>
+        </div>
+
+        <form id="plan-form" class="plan-form" novalidate>
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Name…">
+            <p class="err" id="e-name" hidden>Add your name so the centre knows who is writing.</p>
+          </div>
+          <div class="field">
+            <label for="f-dive">Which dive</label>
+            <select id="f-dive" name="dive" required>
+              <option value="">Choose a dive…</option>
+              <option>First breath, about 6 m</option>
+              <option>Reef morning, about 12 m</option>
+              <option>Slow water, about 18 m</option>
+              <option>The wreck, about 30 m</option>
+              <option>Not sure yet</option>
+            </select>
+            <p class="err" id="e-dive" hidden>Pick a dive, or choose “Not sure yet”.</p>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-date">Preferred date</label>
+              <input id="f-date" name="date" type="date">
+            </div>
+            <div class="field">
+              <label for="f-people">Divers</label>
+              <input id="f-people" name="people" type="number" inputmode="numeric" min="1" max="12" value="1">
+            </div>
+          </div>
+          <fieldset class="field">
+            <legend>Have you dived before</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="exp" value="Never dived before" checked> Never</label>
+              <label class="choice"><input type="radio" name="exp" value="A few dives"> A few times</label>
+              <label class="choice"><input type="radio" name="exp" value="Many dives"> Many times</label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="f-notes">Anything else</label>
+            <textarea id="f-notes" name="notes" rows="3" placeholder="Questions, timing, who is coming…"></textarea>
+          </div>
+
+          <div class="summary" id="summary" hidden>
+            <h3>Your message</h3>
+            <pre id="summary-text"></pre>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" data-send="whatsapp">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
+              Send on WhatsApp
+            </button>
+            <button class="btn btn-ghost" type="submit" data-send="email">
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg>
+              Send by email
+            </button>
+          </div>
+          <p class="form-status" id="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap foot-grid">
+      <p class="foot-mark" translate="no">HALOCLINE</p>
+      <p class="foot-note"><span translate="no">HALOCLINE</span> is a fictional dive centre, made by Compass Digital as a portfolio concept. It takes no bookings, and the dives, depths and times shown are sample data.</p>
+      <dl class="foot-contacts" id="foot-contacts"></dl>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="script.js?v=1" defer></script>
+</body>
+</html>

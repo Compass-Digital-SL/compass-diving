@@ -1,0 +1,10 @@
+{
+  "name": "compass-diving",
+  "private": true,
+  "description": "HALOCLINE, a fictional dive centre landing page. A Compass Digital portfolio concept.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}
