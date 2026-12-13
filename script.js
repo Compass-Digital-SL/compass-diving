@@ -323,8 +323,8 @@ function initStory(water) {
     for (let i = 1; i < chapters.length; i++) {
       const at = tl.duration();
       tl.to(state, { d: DEPTHS[i] / MAX_DEPTH, duration: 1, onUpdate: apply }, at)
-        .to(chapters[i - 1], { autoAlpha: 0, y: -48, duration: 0.4 }, at + 0.1)
-        .to(chapters[i], { autoAlpha: 1, y: 0, duration: 0.45 }, at + 0.5)
+        .to(chapters[i - 1], { autoAlpha: 0, y: -48, duration: 0.4 }, at + 0.05)
+        .to(chapters[i], { autoAlpha: 1, y: 0, duration: 0.45 }, at + 0.3)
         .addLabel("c" + i, at + 1)
         .to({}, { duration: 0.35 });
     }
@@ -437,10 +437,22 @@ function initForm() {
   });
 }
 
+/* ---------------- Header: solid once past the descent ---------------- */
+
+function initHeader() {
+  const head = document.querySelector(".site-head");
+  const dives = document.getElementById("dives");
+  const update = () => head.classList.toggle("is-solid", dives.getBoundingClientRect().top <= head.offsetHeight);
+  addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  update();
+}
+
 /* ---------------- Start ---------------- */
 
 function init() {
   renderContacts();
+  initHeader();
   initForm();
 
   const canvas = document.getElementById("water");
@@ -458,16 +470,11 @@ function init() {
     });
   }
   let story = false;
-  let storyError = "";
   try {
     story = initStory(water);
   } catch (err) {
     console.error("Descent story failed, showing stacked chapters", err);
     root.classList.remove("story-on");
-    storyError = String(err && err.message);
-  }
-  if (new URLSearchParams(location.search).has("mode")) {
-    document.title += " [gl:" + Boolean(water) + " story:" + story + " reduce:" + reduceMotion + (storyError ? " err:" + storyError : "") + "]";
   }
   if (!story && water) {
     // GSAP failed to load: chapters stay stacked, and the water still darkens with scroll.

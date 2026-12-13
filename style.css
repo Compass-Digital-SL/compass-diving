@@ -71,7 +71,10 @@ a { color: inherit; }
   position: fixed; inset: 0 0 auto 0; z-index: 20;
   padding-top: env(safe-area-inset-top);
   background: linear-gradient(to bottom, rgba(3, 8, 12, 0.55), rgba(3, 8, 12, 0));
+  transition: background-color var(--t-mid) var(--ease), border-color var(--t-mid) var(--ease);
+  border-bottom: 1px solid transparent;
 }
+.site-head.is-solid { background: var(--sea-2); border-bottom-color: var(--hair); }
 .head-row { height: var(--head-h); display: flex; align-items: center; justify-content: space-between; gap: var(--s5); }
 .mark {
   font-family: var(--display); font-weight: 600; letter-spacing: 0.08em; font-size: 0.95rem;
@@ -131,7 +134,7 @@ a { color: inherit; }
 .chapters { position: relative; z-index: 2; }
 .ch {
   min-height: 100vh; min-height: 100svh;
-  display: flex; flex-direction: column; justify-content: center;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
   padding: calc(var(--head-h) + var(--s7)) 0 var(--s8);
   max-width: 40rem;
 }
@@ -164,7 +167,7 @@ a { color: inherit; }
 .gauge-scale span::after { content: ""; position: absolute; right: -12px; top: 50%; width: 8px; height: 1px; background: var(--text-3); }
 .gauge-needle { position: absolute; right: -4px; top: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--glow); transform: translateY(-50%); }
 .gauge-read {
-  position: absolute; right: 22px; top: 50%; transform: translateY(-50%); white-space: nowrap;
+  position: absolute; right: 48px; top: 50%; transform: translateY(-50%); white-space: nowrap;
   font: 500 0.95rem/1 var(--display); font-variant-numeric: tabular-nums; color: var(--text-1);
   background: rgba(3, 8, 12, 0.6); padding: 6px 8px; border-radius: 6px;
 }
@@ -192,6 +195,7 @@ a { color: inherit; }
   .story-on .ch > * { max-width: calc(100% - 64px); }
   .story-on .gauge { width: 44px; }
   .story-on .gauge-scale span { display: none; }
+  .gauge-read { right: 14px; font-size: 0.85rem; }
 }
 
 /* ---------- Dives: a dive-log table ---------- */
